@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/**
+ * Brideo_SmartCategories
+ *
+ * Adds a "Smart Rules" fieldset to the category edit form. The condition tree is
+ * rendered by reusing Magento_PageBuilder's product-conditions block + JS, which
+ * hosts the legacy rule widget inside this UI-component form. The serialized tree
+ * is read on load from the category's smart_conditions attribute and written back
+ * server-side on save (see SerializeConditionsObserver on catalog_category_prepare_save).
+ */
+-->
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <fieldset name="smart_rules" sortOrder="50">
+        <settings>
+            <label translate="true">Smart Rules</label>
+            <collapsible>true</collapsible>
+            <opened>false</opened>
+        </settings>
+        <field name="smart_is_enabled" formElement="checkbox" sortOrder="10">
+            <settings>
+                <dataType>boolean</dataType>
+                <label translate="true">Enable smart rules</label>
+                <notice translate="true">When enabled, products are managed automatically by the conditions.</notice>
+            </settings>
+            <formElements>
+                <checkbox>
+                    <settings>
+                        <valueMap>
+                            <map name="false" xsi:type="string">0</map>
+                            <map name="true" xsi:type="string">1</map>
+                        </valueMap>
+                        <prefer>toggle</prefer>
+                    </settings>
+                </checkbox>
+            </formElements>
+        </field>
+        <htmlContent name="smart_conditions_form" sortOrder="20"
+                     template="Magento_PageBuilder/form/element/widget-conditions"
+                     component="Magento_PageBuilder/js/form/element/html">
+            <settings>
+                <additionalClasses>
+                    <class name="admin__field">true</class>
+                </additionalClasses>
+                <imports>
+                    <link name="visible">${ $.parentName }.smart_is_enabled:checked</link>
+                </imports>
+            </settings>
+            <block name="smart_conditions_form"
+                   class="Magento\PageBuilder\Block\Adminhtml\Form\Element\ProductConditions">
+                <arguments>
+                    <argument name="formNamespace" xsi:type="string">category_form</argument>
+                    <argument name="attribute" xsi:type="string">smart_conditions</argument>
+                    <argument name="label" xsi:type="string" translate="true">Conditions</argument>
+                </arguments>
+            </block>
+        </htmlContent>
+    </fieldset>
+</form>

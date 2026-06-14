@@ -1,0 +1,29 @@
+{
+    "name": "brideo/magento2-smart-categories",
+    "description": "Shopify-style smart collections for Magento 2 / Mage-OS — rule-driven category membership, recomputed on save via message queue and cron.",
+    "type": "magento2-module",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Brideo",
+            "homepage": "https://brideo.co.uk"
+        }
+    ],
+    "require": {
+        "php": "~8.1.0 || ~8.2.0 || ~8.3.0",
+        "magento/framework": "*",
+        "magento/module-catalog": "*",
+        "magento/module-catalog-widget": "*",
+        "magento/module-rule": "*",
+        "magento/module-eav": "*",
+        "magento/module-page-builder": "*"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Brideo\\SmartCategories\\": ""
+        }
+    }
+}

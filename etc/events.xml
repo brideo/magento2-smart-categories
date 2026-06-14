@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <!-- A smart category was saved: recompute its full membership. -->
+    <event name="catalog_category_save_commit_after">
+        <observer name="brideo_smartcategories_category_save"
+                  instance="Brideo\SmartCategories\Observer\CategorySaveObserver"/>
+    </event>
+    <!-- A product was saved: re-evaluate it against every smart category. -->
+    <event name="catalog_product_save_commit_after">
+        <observer name="brideo_smartcategories_product_save"
+                  instance="Brideo\SmartCategories\Observer\ProductSaveObserver"/>
+    </event>
+</config>

@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Communication/etc/communication.xsd">
+    <topic name="brideo_smartcategories.category_recompute" request="string">
+        <handler name="brideoSmartCategoriesCategoryRecompute"
+                 type="Brideo\SmartCategories\Model\Queue\RecomputeHandler" method="categoryRecompute"/>
+    </topic>
+    <topic name="brideo_smartcategories.product_evaluate" request="string">
+        <handler name="brideoSmartCategoriesProductEvaluate"
+                 type="Brideo\SmartCategories\Model\Queue\RecomputeHandler" method="productEvaluate"/>
+    </topic>
+</config>

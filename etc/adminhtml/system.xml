@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="brideo" translate="label" sortOrder="400">
+            <label>Brideo</label>
+        </tab>
+        <section id="brideo_smartcategories" translate="label" type="text" sortOrder="10"
+                 showInDefault="1" showInWebsite="0" showInStore="0">
+            <label>Smart Categories</label>
+            <tab>brideo</tab>
+            <resource>Brideo_SmartCategories::config</resource>
+            <group id="general" translate="label" type="text" sortOrder="10"
+                   showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>General</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Enable Recompute</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Master switch for smart-category recompute (save triggers, queue, and cron).</comment>
+                </field>
+                <field id="batch_size" translate="label comment" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Reconcile Batch Size</label>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                    <comment>Number of products processed per chunk during full reconciliation.</comment>
+                </field>
+            </group>
+            <group id="cron" translate="label" type="text" sortOrder="20"
+                   showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Scheduled Reconciliation</label>
+                <field id="schedule" translate="label comment" type="text" sortOrder="10"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Cron Schedule</label>
+                    <comment>Crontab expression for the nightly full reconciliation (default 0 3 * * *).</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

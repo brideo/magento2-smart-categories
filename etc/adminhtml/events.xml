@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <!--
+        Serialize the posted rule condition tree into the smart_conditions attribute
+        before the category is saved. The conditions inputs are submitted under the
+        rule[smart_conditions] key (data-form-part attaches them to the category form).
+    -->
+    <event name="catalog_category_prepare_save">
+        <observer name="brideo_smartcategories_serialize_conditions"
+                  instance="Brideo\SmartCategories\Observer\SerializeConditionsObserver"/>
+    </event>
+</config>

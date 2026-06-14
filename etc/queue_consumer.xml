@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework-message-queue:etc/consumer.xsd">
+    <consumer name="brideo_smartcategories.category_recompute"
+              queue="brideo_smartcategories.category_recompute"
+              connection="db"
+              consumerInstance="Magento\Framework\MessageQueue\Consumer"
+              handler="Brideo\SmartCategories\Model\Queue\RecomputeHandler::categoryRecompute"/>
+    <consumer name="brideo_smartcategories.product_evaluate"
+              queue="brideo_smartcategories.product_evaluate"
+              connection="db"
+              consumerInstance="Magento\Framework\MessageQueue\Consumer"
+              handler="Brideo\SmartCategories\Model\Queue\RecomputeHandler::productEvaluate"/>
+</config>
